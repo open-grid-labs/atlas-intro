@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1" name="viewport">
+	<title>Atlas — help that's already nearby</title>
+	<meta content="Atlas is a safety network for India. One tap alerts your family, nearby volunteers and, when it's serious, doctors and ambulance partners — on one incident that grows with the emergency."
+	      name="description">
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hind:wght@400;500;600&display=swap"
+	      rel="stylesheet">
+	<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+	<a aria-label="Atlas home" class="wordmark" href="#top">
+		<svg aria-hidden="true" viewBox="0 0 32 32">
+			<circle class="wm-core" cx="16" cy="16" r="4"/>
+			<circle class="wm-ring" cx="16" cy="16" r="9"/>
+			<circle class="wm-ring wm-ring--outer" cx="16" cy="16" r="14"/>
+		</svg>
+		Atlas
+	</a>
+	<nav aria-label="Sections">
+		<a href="#sos">SOS</a>
+		<a href="#qr">Find My Atlas</a>
+		<a href="#marketplace">Marketplace</a>
+		<a href="#volunteer">Volunteer</a>
+		<a href="#faq">FAQ</a>
+	</nav>
+	<span class="soon">App coming soon</span>
+</header>
+
+<main id="main">
+
+	<!-- ───────────── Hero: live SOS demo ───────────── -->
+	<section class="hero" id="top">
+		<div class="hero__copy">
+			<h1>One tap, and the people around you start moving.</h1>
+			<p class="lede">Atlas is a safety network for India. Press SOS and your family, verified volunteers nearby
+				and, when it's serious, doctors and ambulance partners are alerted on one incident that grows with the
+				emergency.</p>
+			<div class="hero__actions">
+				<a class="btn" href="#sos">How the rings work</a>
+				<span class="soon soon--hero">App coming soon</span>
+			</div>
+			<p class="hindi" lang="hi">मदद पास है <span lang="en">— help is near.</span></p>
+		</div>
+
+		<div aria-label="Interactive SOS demo" class="stage">
+			<svg aria-labelledby="mapTitle" class="map" id="map" role="img" viewBox="-400 -400 800 800">
+				<title id="mapTitle">A neighbourhood map with you at the centre and helpers around you</title>
+				<defs>
+					<radialGradient id="fade" r="0.5">
+						<stop offset="0.55" stop-color="#fff"/>
+						<stop offset="1" stop-color="#000"/>
+					</radialGradient>
+					<mask id="mapMask">
+						<rect fill="url(#fade)" height="800" width="800" x="-400" y="-400"/>
+					</mask>
+				</defs>
+				<g mask="url(#mapMask)">
+					<g id="streets"></g>
+				</g>
+				<g id="rings"></g>
+				<g id="routes"></g>
+				<g id="nodes"></g>
+				<g class="you">
+					<circle class="you__pulse" r="14"/>
+					<circle class="you__dot" r="9"/>
+				</g>
+			</svg>
+
+			<div class="console" id="console">
+				<div class="console__head">
+					<div>
+						<p class="console__title" id="incTitle">Medical Emergency</p>
+						<p class="console__meta" id="incMeta">You're eKYC verified, so all three levels are open.</p>
+					</div>
+					<button aria-describedby="incMeta" class="sos" id="sosBtn" type="button">SOS</button>
+				</div>
+
+				<div class="levels" hidden id="levels">
+					<button class="lvl" data-level="2" type="button">Raise to Level 2</button>
+					<button class="lvl" data-level="3" type="button">Raise to Level 3</button>
+				</div>
+
+				<div class="subform" hidden id="subform">
+					<p>What's happening? Level 3 calls the professionals who fit. Your people and volunteers are already
+						on their way.</p>
+					<div class="chips">
+						<button data-sub="Chest pain" type="button">Chest pain</button>
+						<button data-sub="Breathing difficulty" type="button">Breathing difficulty</button>
+						<button data-sub="Fall / suspected fracture" type="button">Fall or fracture</button>
+						<button data-sub="Unconscious" type="button">Unconscious</button>
+						<button data-sub="General" type="button">I don't know</button>
+					</div>
+				</div>
+
+				<ol aria-live="polite" class="log" id="log"></ol>
+
+				<div class="console__foot" hidden id="consoleFoot">
+					<p id="autoNote">If help doesn't arrive, this category raises itself to the next level in 10
+						minutes.</p>
+					<button class="linkbtn" id="resetBtn" type="button">Start over</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Three things ───────────── -->
+	<section aria-labelledby="pillarsTitle" class="paper pillars">
+		<div class="wrap">
+			<h2 id="pillarsTitle">Three things, built around the people near you</h2>
+			<div class="pillars__grid">
+				<article class="pillar pillar--sos">
+					<svg aria-hidden="true" class="pillar__art" viewBox="0 0 120 120">
+						<circle class="a-red" cx="60" cy="60" r="10"/>
+						<circle class="a-ring" cx="60" cy="60" r="26"/>
+						<circle class="a-ring" cx="60" cy="60" r="42"/>
+						<circle class="a-ring a-ring--faint" cx="60" cy="60" r="57"/>
+					</svg>
+					<h3>SOS</h3>
+					<p>Press a button, pick how strong the response should be, and Atlas alerts the right people
+						straight away. They help, and the incident is closed. Sending an SOS is never charged.</p>
+				</article>
+				<article class="pillar">
+					<svg aria-hidden="true" class="pillar__art" viewBox="0 0 120 80">
+						<path class="a-path" d="M10 60 C40 60 40 20 70 20 S100 40 110 40"/>
+						<circle class="a-ink" cx="10" cy="60" r="7"/>
+						<circle class="a-gold" cx="110" cy="40" r="7"/>
+					</svg>
+					<h3>Marketplace</h3>
+					<p>Find a verified professional nearby, request a job, get it done, and both sides leave feedback
+						that shapes who gets booked next.</p>
+				</article>
+				<article class="pillar">
+					<svg aria-hidden="true" class="pillar__art" viewBox="0 0 120 80">
+						<rect class="a-qr" height="44" rx="4" width="44" x="38" y="8"/>
+						<rect class="a-inkfill" height="10" width="10" x="44" y="14"/>
+						<rect class="a-inkfill" height="10" width="10" x="66" y="14"/>
+						<rect class="a-inkfill" height="10" width="10" x="44" y="36"/>
+						<rect class="a-inkfill" height="5" width="5" x="62" y="34"/>
+						<rect class="a-inkfill" height="6" width="6" x="70" y="40"/>
+						<path class="a-path" d="M30 68h60"/>
+					</svg>
+					<h3>Find My Atlas QR</h3>
+					<p>Every user has a unique QR code. If they're ever found hurt or unconscious, anyone can scan it
+						and raise help for them.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Rings of help ───────────── -->
+	<section aria-labelledby="ringsTitle" class="night rings" id="sos">
+		<div class="wrap rings__grid">
+			<div>
+				<h2 id="ringsTitle">Help comes in rings, and the rings can grow</h2>
+				<p class="lede">You pick how strong the response should be. That choice isn't final: anyone close to you
+					can widen it as things change, and it stays one incident with one ID the whole way through.</p>
+
+				<dl class="levelist">
+					<div class="levelist__row">
+						<dt><span aria-hidden="true" class="pip pip--1"></span>Level 1, Emergency Support</dt>
+						<dd>Your emergency list: the neighbours, friends and family you chose. Everyone on it is alerted
+							together, no ranking. Open to every user, verified or not.
+						</dd>
+					</div>
+					<div class="levelist__row">
+						<dt><span aria-hidden="true" class="pip pip--2"></span>Level 2, Community Response</dt>
+						<dd>Adds verified volunteers nearby who signed up to help with this kind of emergency, and only
+							that kind.
+						</dd>
+					</div>
+					<div class="levelist__row">
+						<dt><span aria-hidden="true" class="pip pip--3"></span>Level 3, Full Emergency Response</dt>
+						<dd>Adds doctors, ambulance partners and other responders who fit what's actually wrong, where
+							they're available.
+						</dd>
+					</div>
+				</dl>
+				<p class="fine">Levels 2 and 3 need eKYC verification, so the people who answer know the call is
+					real.</p>
+			</div>
+
+			<div class="story">
+				<h3>One fall, one incident</h3>
+				<ol class="steps">
+					<li><strong>A user falls at home</strong> and taps Medical Emergency at Level 1. Their emergency
+						list is alerted.
+					</li>
+					<li><strong>A neighbour on the list arrives</strong> and sees them getting worse. Standing right
+						there, they raise it to Level 2. Nearby volunteers join.
+					</li>
+					<li><strong>A volunteer sees it's a medical case</strong> and raises it to Level 3. Doctors and
+						ambulance partners are added.
+					</li>
+					<li><strong>Same incident ID throughout.</strong> Everyone who joined sees the full history,
+						location and chat.
+					</li>
+				</ol>
+				<p class="fine">Only people physically close to you can raise the level. Atlas checks their location
+					first.</p>
+			</div>
+		</div>
+
+		<div class="wrap principles">
+			<div class="principle">
+				<h3>Raise it first, explain later</h3>
+				<p>Help starts moving the moment you press SOS. You never have to describe the emergency first. Add the
+					details later, or let a volunteer or doctor add them for you.</p>
+			</div>
+			<div class="principle">
+				<h3>It notices when help arrives</h3>
+				<p>Atlas uses location to tell when helpers reach you and when enough have arrived. Nobody has to stop
+					and press a button.</p>
+			</div>
+			<div class="principle">
+				<h3>It escalates when help doesn't</h3>
+				<p>For categories that allow it, Atlas raises the level on its own after a set wait, and tells you up
+					front how long that wait is.</p>
+			</div>
+			<div class="principle">
+				<h3>It keeps working</h3>
+				<p>Push alerts go out first with SMS as a backup, so an SOS still goes through when the network, GPS or
+					a server fails.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── During an SOS ───────────── -->
+	<section aria-labelledby="duringTitle" class="mint during">
+		<div class="wrap during__grid">
+			<h2 id="duringTitle">What happens once you've pressed SOS</h2>
+			<dl class="during__list">
+				<div>
+					<dt>Everyone can say yes</dt>
+					<dd>Many helpers can accept at once, and you see who is coming.</dd>
+				</div>
+				<div>
+					<dt>Live location and ETA</dt>
+					<dd>Watch each helper on the map and see roughly when they'll reach you.</dd>
+				</div>
+				<div>
+					<dt>Chat inside the incident</dt>
+					<dd>You and everyone helping can talk to each other in one place.</dd>
+				</div>
+				<div>
+					<dt>Details, whenever you're ready</dt>
+					<dd>You, a volunteer or a doctor can add what's wrong. Each update checks again who should be
+						told.
+					</dd>
+				</div>
+				<div>
+					<dt>For you or someone else</dt>
+					<dd>Raise an SOS for yourself, for a dependent, or for a stranger you've found in distress.</dd>
+				</div>
+				<div>
+					<dt>Close it when you're safe</dt>
+					<dd>Cancel or close the incident yourself. Helpers can flag an SOS that looks fake.</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<!-- ───────────── Nine categories ───────────── -->
+	<section aria-labelledby="catsTitle" class="paper cats">
+		<div class="wrap cats__grid">
+			<div class="cats__intro">
+				<h2 id="catsTitle">Nine buttons. Tapping one starts the SOS.</h2>
+				<p>Every user starts with the same nine categories. Put them in any order you like, as often as you
+					like. Need something else, like Fire / Rescue? Swap it in from the Emergency Library, or suggest a
+					category we're missing.</p>
+			</div>
+
+			<div aria-label="SOS categories" class="pad" role="group">
+				<!-- buttons injected by main.js -->
+			</div>
+
+			<div aria-live="polite" class="catinfo" id="catinfo"></div>
+		</div>
+	</section>
+
+	<!-- ───────────── Find My Atlas QR ───────────── -->
+	<section aria-labelledby="qrTitle" class="mint qr" id="qr">
+		<div class="wrap qr__grid">
+			<div class="qr__copy">
+				<h2 id="qrTitle">If someone finds you, your QR speaks for you</h2>
+				<p class="lede">Every Atlas user gets one QR code linked to their Atlas ID. Scanning it opens their
+					profile page, and nothing else.</p>
+				<p>Strangers see only your public profile. Your private profile stays hidden until you approve access,
+					live. Your medical profile is visible to medical professionals only.</p>
+				<blockquote class="report">
+					<p>"I found this Atlas user in distress and I am reporting the SOS on their behalf."</p>
+					<footer>Sent with every report. It starts the normal SOS flow for that person, with their location,
+						the reporter and the time attached.
+					</footer>
+				</blockquote>
+			</div>
+
+			<div aria-label="Example of a scanned profile page" class="phone">
+				<div class="phone__screen">
+					<div class="prof">
+						<div aria-hidden="true" class="prof__avatar">RS</div>
+						<div>
+							<p class="prof__name">Ritu Sharma</p>
+							<p class="prof__id">Atlas ID verified</p>
+						</div>
+					</div>
+					<div class="prof__actions">
+						<button type="button"><span aria-hidden="true" class="ic ic--lock"></span>Ask for private access
+						</button>
+						<button class="is-red" type="button"><span aria-hidden="true" class="ic ic--sos"></span>Report
+							SOS for Ritu
+						</button>
+						<button type="button"><span aria-hidden="true" class="ic ic--add"></span>Add to my network
+						</button>
+						<button type="button"><span aria-hidden="true" class="ic ic--call"></span>Call</button>
+					</div>
+					<div class="prof__public">
+						<p class="prof__label">Public profile</p>
+						<p>Lives in Indiranagar, Bengaluru</p>
+						<p>Speaks Hindi, English, Kannada</p>
+					</div>
+					<div class="prof__locked">
+						<p>Medical profile visible to medical professionals only</p>
+						<p>Private profile hidden until Ritu approves</p>
+					</div>
+				</div>
+				<canvas aria-label="Sample Atlas QR code" class="qrcode" height="250" id="qrcode" role="img"
+				        width="250"></canvas>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Your people ───────────── -->
+	<section aria-labelledby="peopleTitle" class="night people">
+		<div class="wrap people__grid">
+			<svg aria-labelledby="vennTitle" class="venn" role="img" viewBox="0 0 420 340">
+				<title id="vennTitle">Your Atlas Network contains two smaller lists, Dependents and Emergency list,
+					which can overlap</title>
+				<ellipse class="v-net" cx="210" cy="170" rx="200" ry="160"/>
+				<circle class="v-dep" cx="150" cy="185" r="95"/>
+				<circle class="v-em" cx="272" cy="185" r="95"/>
+				<text class="v-label" x="210" y="52">Atlas Network</text>
+				<text class="v-label v-label--sm" x="122" y="190">Dependents</text>
+				<text class="v-label v-label--sm" x="302" y="190">Emergency</text>
+				<text class="v-label v-label--sm" x="302" y="210">list</text>
+				<text class="v-label v-label--xs" x="211" y="190">both</text>
+			</svg>
+			<div>
+				<h2 id="peopleTitle">Your people, chosen by you</h2>
+				<p class="lede">Your Atlas Network works like a friends list. Sync your phonebook to see who's already
+					on Atlas. Nobody gets added without a request.</p>
+				<div class="twocol">
+					<div>
+						<h3>Dependents</h3>
+						<p>Family you name from your network, like father, wife or son. Once they confirm the
+							relationship, you can see each other's location and raise SOS on each other's behalf.</p>
+					</div>
+					<div>
+						<h3>Emergency list</h3>
+						<p>The people alerted first at Level 1: neighbours, friends, anyone you trust to come. One
+							person can be on both lists.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Privacy: three profiles ───────────── -->
+	<section aria-labelledby="privacyTitle" class="paper privacy">
+		<div class="wrap">
+			<h2 id="privacyTitle">Three profiles, three audiences</h2>
+			<div class="layers">
+				<div class="layer layer--public">
+					<h3>Public</h3>
+					<p class="layer__who">Anyone</p>
+					<p>You choose which fields go here and can remove them any time.</p>
+				</div>
+				<div class="layer layer--medical">
+					<h3>Medical</h3>
+					<p class="layer__who">Medical professionals only</p>
+					<p>What a doctor needs to know when you can't tell them yourself.</p>
+				</div>
+				<div class="layer layer--private">
+					<h3>Private</h3>
+					<p class="layer__who">Only people you permit</p>
+					<p>Everything else. Access is shared for a limited time, and you can take it back.</p>
+				</div>
+			</div>
+			<ul class="promises">
+				<li>Atlas shares only what's needed, for as long as it's needed.</li>
+				<li>You can see your data, correct it, delete it or complain about how it's used.</li>
+				<li>Every scan, access request, report and SOS step is logged.</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ───────────── Marketplace ───────────── -->
+	<section aria-labelledby="marketTitle" class="mint market" id="marketplace">
+		<div class="wrap">
+			<div class="market__head">
+				<h2 id="marketTitle">The same trusted network, for everyday jobs</h2>
+				<p class="lede">Electricians, plumbers, nurses, carpenters, tutors, cleaners. Atlas Marketplace finds
+					verified professionals near you, and every job they finish adds to a trust score you can actually
+					rely on.</p>
+			</div>
+
+			<div class="market__demo">
+				<div aria-labelledby="offersTitle" class="offers">
+					<div class="offers__req">
+						<p class="offers__kicker">Your request</p>
+						<p class="offers__what" id="offersTitle">Electrician for a ceiling fan that's stopped
+							working</p>
+						<p class="offers__when">Today, 6 to 8 pm, Indiranagar</p>
+					</div>
+					<p class="offers__note">3 professionals accepted. They're ranked by trust score. Pick one.</p>
+					<div aria-label="Professionals who accepted" class="offers__list" role="radiogroup">
+						<!-- injected by main.js -->
+					</div>
+				</div>
+
+				<div aria-label="Life of a job" class="job">
+					<ol class="job__track" id="jobTrack">
+						<li>Requested</li>
+						<li>Accepted</li>
+						<li>On the way</li>
+						<li>Arrived</li>
+						<li>Started</li>
+						<li>Completed</li>
+						<li>Rated by both</li>
+					</ol>
+					<p aria-live="polite" class="job__status" id="jobStatus"></p>
+					<div class="job__card">
+						<div class="job__who">
+							<div aria-hidden="true" class="prof__avatar prof__avatar--sm" id="jobAvatar">?</div>
+							<div>
+								<p class="job__name" id="jobName">No one picked yet</p>
+								<p class="job__trust" id="jobTrust">Pick a professional to start the job</p>
+							</div>
+						</div>
+						<button class="btn btn--dark" disabled id="jobBtn" type="button">Move the job along</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="market__sides">
+				<div>
+					<h3>When you need something done</h3>
+					<ul class="ticks">
+						<li>Search by service or by name, and see who's nearby.</li>
+						<li>Only professionals who are verified, available and serve your area are shown.</li>
+						<li>Book for right now or for later. Reschedule if your plans change.</li>
+						<li>Compare everyone who accepts on trust score, distance and price, then pick one.</li>
+						<li>Follow the job from on the way to done, with before and after photos.</li>
+					</ul>
+				</div>
+				<div>
+					<h3>When you offer a service</h3>
+					<ul class="ticks">
+						<li>Switch on Professional mode in the Atlas account you already have.</li>
+						<li>List your profession, skills and services, and set your own prices.</li>
+						<li>Choose when you're available and how far you'll travel.</li>
+						<li>Pass ID, face and background checks once, then go live.</li>
+						<li>Get requests from people nearby. Accept the ones that suit you.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="trustrow">
+				<div><h3>Reviews from real jobs</h3>
+					<p>Only someone who actually booked you can rate you, so every review is verified.</p></div>
+				<div><h3>A trust score that moves</h3>
+					<p>Good, finished jobs raise it. No-shows and cancellations lower it, and professionals with poor
+						scores rank lower or get restricted.</p></div>
+				<div><h3>Your go-to people</h3>
+					<p>Mark a professional as preferred and book them again in a tap.</p></div>
+				<div><h3>Fair disputes</h3>
+					<p>If something goes wrong, raise a dispute with photos and details. The Atlas team reviews it and
+						decides.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Volunteer ───────────── -->
+	<section aria-labelledby="volTitle" class="night volunteer" id="volunteer">
+		<div class="wrap vol__grid">
+			<div>
+				<h2 id="volTitle">Be the help that's already nearby</h2>
+				<p class="lede">Volunteers are the second ring. When someone close to you needs help with something
+					you've said you can handle, you're one of the first to know.</p>
+				<ol class="steps steps--plain">
+					<li><strong>Sign up as a volunteer</strong> from your Atlas account and agree to the volunteer
+						terms.
+					</li>
+					<li><strong>Get verified</strong> with an ID check, a face check and a criminal background check.
+					</li>
+					<li><strong>Choose what you'll help with.</strong> You only get alerts for those categories.</li>
+					<li><strong>Set when and how far.</strong> Switch availability on or off, and pick your radius.</li>
+				</ol>
+				<p class="fine">Atlas can suspend volunteers who misuse it, and anyone can report a problem with a
+					volunteer.</p>
+			</div>
+
+			<div aria-label="Example volunteer settings" class="volcard">
+				<div class="volcard__row">
+					<span>Available now</span>
+					<button aria-checked="true" class="switch" id="volSwitch" role="switch" type="button"><span></span>
+					</button>
+				</div>
+				<label class="volcard__row" for="volRadius"><span>Alert me within</span>
+					<output id="volOut">2 km</output>
+				</label>
+				<input id="volRadius" max="10" min="1" type="range" value="2">
+				<svg aria-hidden="true" class="volcard__map" viewBox="-110 -110 220 220">
+					<circle class="vm-max" r="100"/>
+					<circle class="vm-ring" id="volRing" r="20"/>
+					<circle class="vm-you" r="5"/>
+				</svg>
+				<p class="volcard__label">I'll help with</p>
+				<div class="volchips" id="volChips"></div>
+				<p class="fine" id="volNote"></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Pricing ───────────── -->
+	<section aria-labelledby="priceTitle" class="paper pricing">
+		<div class="wrap pricing__grid">
+			<div>
+				<h2 id="priceTitle">SOS is never charged. Not once, not ever.</h2>
+				<p class="lede">Nine categories, unlimited reordering and four swaps are free for everyone. You pay only
+					if you want more than that.</p>
+				<ul class="pricelist">
+					<li><span>Sending an SOS, at any level</span><strong>Free</strong></li>
+					<li><span>Nine active categories</span><strong>Free</strong></li>
+					<li><span>Reordering your categories</span><strong>Free, unlimited</strong></li>
+					<li><span>Swapping one category for another</span><strong>4 free, then ₹10 each</strong></li>
+					<li><span>Each category beyond nine</span><strong>₹10 a month</strong></li>
+				</ul>
+			</div>
+
+			<form aria-labelledby="calcTitle" class="calc" onsubmit="return false">
+				<h3 id="calcTitle">Work out your cost</h3>
+				<label for="catCount">Active categories
+					<output id="catOut">9</output>
+				</label>
+				<input id="catCount" max="15" min="9" type="range" value="9">
+				<label for="swapCount">Swaps made so far
+					<output id="swapOut">0</output>
+				</label>
+				<input id="swapCount" max="10" min="0" type="range" value="0">
+				<div class="calc__total">
+					<p><span id="monthly">₹0</span> a month</p>
+					<p><span id="oneoff">₹0</span> one-off for swaps</p>
+				</div>
+				<p class="fine" id="calcNote">Everything you've chosen so far is free.</p>
+			</form>
+		</div>
+	</section>
+
+	<!-- ───────────── Getting started ───────────── -->
+	<section aria-labelledby="startTitle" class="mint start">
+		<div class="wrap">
+			<h2 id="startTitle">Set up once, ready for the day you need it</h2>
+			<ol class="startsteps">
+				<li><h3>Sign up with your phone number</h3>
+					<p>A one-time code confirms it's you. Lost your phone or SIM? You can get your account back.</p>
+				</li>
+				<li><h3>Verify with eKYC</h3>
+					<p>This unlocks Levels 2 and 3. You can send Level 1 before you've verified.</p></li>
+				<li><h3>Build your Atlas Network</h3>
+					<p>See which of your contacts are already on Atlas and send them a request.</p></li>
+				<li><h3>Choose your people</h3>
+					<p>Pick your emergency list and add family as dependents.</p></li>
+				<li><h3>Fill in your profiles</h3>
+					<p>Decide what's public, add your medical details, and arrange your nine buttons.</p></li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- ───────────── FAQ ───────────── -->
+	<section aria-labelledby="faqTitle" class="paper faq" id="faq">
+		<div class="wrap faq__grid">
+			<h2 id="faqTitle">Questions people ask</h2>
+			<div class="faq__list">
+				<details>
+					<summary>Does sending an SOS cost anything?</summary>
+					<p>No. An SOS is free at every level, every time. You only pay if you want more than nine categories
+						or more than four category swaps.</p></details>
+				<details>
+					<summary>What if I haven't completed eKYC?</summary>
+					<p>You can still send a Level 1 SOS to your emergency list. Levels 2 and 3 reach volunteers and
+						professionals, so they need you to be verified first. If you pick one, Atlas asks you to finish
+						eKYC.</p></details>
+				<details>
+					<summary>What if my internet or GPS stops working?</summary>
+					<p>Atlas is built so that an SOS still goes through when the network, GPS, push notifications or a
+						server fail. Alerts go out by push first, with SMS as a backup.</p></details>
+				<details>
+					<summary>Can I raise an SOS for someone else?</summary>
+					<p>Yes. You can raise one for anyone with their location, for a dependent from their profile, or for
+						a stranger by scanning their Find My Atlas QR.</p></details>
+				<details>
+					<summary>Who can see my medical information?</summary>
+					<p>Only medical professionals. It's kept separate from your public profile and your private
+						profile.</p></details>
+				<details>
+					<summary>Could someone misuse my QR code?</summary>
+					<p>A scan only opens your public profile. Your private profile needs your approval in real time.
+						Every scan, request and report is logged, and Atlas limits repeated scans and fake reports.</p>
+				</details>
+				<details>
+					<summary>What stops fake SOS alerts?</summary>
+					<p>Levels 2 and 3 need a verified identity, helpers can report an SOS as fake, and every step of
+						every incident is recorded.</p></details>
+				<details>
+					<summary>Which languages does Atlas support?</summary>
+					<p>The SOS screens are in English and Hindi from the start.</p></details>
+			</div>
+		</div>
+	</section>
+
+	<!-- ───────────── Join ───────────── -->
+	<section aria-labelledby="joinTitle" class="join" id="join">
+		<div class="wrap join__inner">
+			<svg aria-hidden="true" class="join__rings" viewBox="-200 -200 400 400">
+				<circle r="60"/>
+				<circle r="120"/>
+				<circle r="180"/>
+			</svg>
+			<h2 id="joinTitle">Be someone's Level 2.</h2>
+			<p class="lede">We're building Atlas in English and Hindi, for users, volunteers and professionals
+				alike.</p>
+			<p class="soon soon--big">The Atlas app is coming soon.</p>
+		</div>
+	</section>
+
+</main>
+
+<footer class="foot">
+	<div class="wrap foot__inner">
+		<a class="wordmark" href="#top">
+			<svg aria-hidden="true" viewBox="0 0 32 32">
+				<circle class="wm-core" cx="16" cy="16" r="4"/>
+				<circle class="wm-ring" cx="16" cy="16" r="9"/>
+				<circle class="wm-ring wm-ring--outer" cx="16" cy="16" r="14"/>
+			</svg>
+			Atlas
+		</a>
+		<p lang="hi">मदद पास है</p>
+		<p class="fine">In an emergency where you can't use Atlas, call 112.</p>
+	</div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
