@@ -181,7 +181,7 @@
 		state.here++;
 		if (state.here === 1) {
 			const who = h.level === 1 ? "Someone from your emergency list" : h.level === 2 ? "A volunteer" : "A doctor";
-			say(`${who} has arrived. Atlas confirmed it by location.`, true);
+			say(`${who} has arrived. FindMyAtlas confirmed it by location.`, true);
 		}
 		if (state.here === 3) {
 			say("Enough help has arrived, so automatic escalation is off.", true);
@@ -285,7 +285,7 @@
 		{
 			name: "Medical Emergency",
 			icon: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/><path d="M7 12h2.5l1.3-2.2 2 4 1.3-1.8H17"/>',
-			text: "Sudden illness or injury. Pick from 20 specific conditions, or General if you're not sure. Atlas never holds back an SOS because you don't know what's wrong.",
+			text: "Sudden illness or injury. Pick from 20 specific conditions, or General if you're not sure. FindMyAtlas never holds back an SOS because you don't know what's wrong.",
 			tag: "Escalates on its own if help doesn't arrive",
 			subs: true
 		},
@@ -312,7 +312,7 @@
 			name: "Missing Person",
 			icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><circle cx="10.5" cy="9" r="1.7"/><path d="M7.7 13.6a3.2 3.2 0 0 1 5.6 0"/>',
 			text: "Someone you know can't be found. Helpers go out and search rather than coming to you.",
-			tag: "Doesn't escalate on its own. Helpers don't come to you, so Atlas can't tell when help has arrived.",
+			tag: "Doesn't escalate on its own. Helpers don't come to you, so FindMyAtlas can't tell when help has arrived.",
 			no: true
 		},
 		{
