@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1" name="viewport">
+	<meta content="noindex, nofollow" name="robots">
+	<title>FindMyAtlas — coming soon</title>
+	<link href="/favicon.ico" rel="icon" sizes="32x32">
+	<link href="/favicon.svg" rel="icon" type="image/svg+xml">
+	<link href="/apple-touch-icon.png" rel="apple-touch-icon">
+	<meta content="#0E2A2F" name="theme-color">
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Hind:wght@400&display=swap"
+	      rel="stylesheet">
+	<style>
+		:root {
+			--night: #0E2A2F;
+			--fog: #A7C2BE;
+			--marigold: #F4A62A;
+			--signal: #EF4B3F;
+			--white: #FAFCFB;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			height: 100%;
+		}
+
+		body {
+			margin: 0;
+			display: grid;
+			place-items: center;
+			padding: 16px;
+			background: var(--night);
+			color: var(--white);
+			font-family: "Hind", system-ui, sans-serif;
+			text-align: center;
+		}
+
+		.mark {
+			width: 72px;
+			height: 72px;
+			margin: 0 auto 28px;
+		}
+
+		.mark .ring {
+			fill: none;
+			stroke: var(--marigold);
+			stroke-width: 1.6;
+		}
+
+		.mark .ring--outer {
+			opacity: .35;
+			animation: pulse 2.8s ease-out infinite;
+			transform-origin: 16px 16px;
+		}
+
+		.mark .core {
+			fill: var(--signal);
+		}
+
+		h1 {
+			margin: 0;
+			font-family: "Bricolage Grotesque", "Hind", system-ui, sans-serif;
+			font-weight: 800;
+			font-size: clamp(2.4rem, 1.6rem + 4vw, 4rem);
+			line-height: 1;
+		}
+
+		p {
+			margin: 14px 0 0;
+			color: var(--fog);
+			font-size: 1.1rem;
+			letter-spacing: .02em;
+		}
+
+		@keyframes pulse {
+			0% {
+				transform: scale(.85);
+				opacity: .5;
+			}
+			100% {
+				transform: scale(1.15);
+				opacity: 0;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.mark .ring--outer {
+				animation: none;
+			}
+		}
+	</style>
+</head>
+<body>
+<main>
+	<svg aria-hidden="true" class="mark" viewBox="0 0 32 32">
+		<circle class="core" cx="16" cy="16" r="4"/>
+		<circle class="ring" cx="16" cy="16" r="9"/>
+		<circle class="ring ring--outer" cx="16" cy="16" r="14"/>
+	</svg>
+	<h1>FindMyAtlas</h1>
+	<p>Coming soon.</p>
+</main>
+</body>
+</html>
